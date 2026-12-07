@@ -5,5 +5,5 @@ interface Props {
 
 const { title } = Astro.props;
 ---
-<div class="whitespace-nowrap p-0 pr-[2em]">{title}</div>
-<div class="p-0"><slot /></div>
+<div class="whitespace-nowrap p-0">{title}</div>
+<div class="p-0 min-w-0"><slot /></div>
