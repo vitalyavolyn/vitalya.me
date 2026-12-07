@@ -1,13 +1,65 @@
 ---
 ---
-<b id="name" class="cursor-pointer underline decoration-dotted">Vitalya</b>
+<span class="inline-flex items-baseline gap-1 whitespace-nowrap">
+  <b id="name" class="cursor-pointer underline decoration-dotted">Vitalya</b>
+  <button
+    id="pronounce"
+    type="button"
+    aria-label="Pronounce name"
+    title="Pronounce"
+    class="cursor-pointer opacity-60 transition-opacity hover:opacity-100"
+  >
+    ♪
+  </button>
+</span>
+
+<style>
+  #pronounce.playing {
+    opacity: 1;
+    animation: note-pulse 0.45s ease-in-out infinite alternate;
+  }
+
+  @keyframes note-pulse {
+    from {
+      transform: translateY(0);
+    }
+    to {
+      transform: translateY(-2px);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    #pronounce.playing {
+      animation: none;
+    }
+  }
+</style>
 
 <script>
-  const names = ["Vitalya", "vitalä", 'виталя', 'vita', 'veetaleek']
+  const variants = [
+    { text: "Vitalya", audio: "/audio/vitalya.m4a" },
+    { text: "veetaleek", audio: "/audio/veetaleek.m4a" },
+    { text: "vitalä", audio: "/audio/vitalya.m4a" },
+    { text: "vita", audio: "/audio/vita.m4a" },
+    { text: "виталя", audio: "/audio/vitalya.m4a" },
+  ];
+
+  const name = document.querySelector<HTMLElement>("#name")!;
+  const pronounce = document.querySelector<HTMLButtonElement>("#pronounce")!;
+  const audio = new Audio();
   let index = 0;
 
-  document.querySelector('#name')?.addEventListener('click', () => {
-    index = (index + 1) % names.length;
-    document.querySelector('#name')!.textContent = names[index];
+  name.addEventListener("click", () => {
+    index = (index + 1) % variants.length;
+    name.textContent = variants[index].text;
+  });
+
+  audio.addEventListener("play", () => pronounce.classList.add("playing"));
+  audio.addEventListener("ended", () => pronounce.classList.remove("playing"));
+  audio.addEventListener("error", () => pronounce.classList.remove("playing"));
+
+  pronounce.addEventListener("click", () => {
+    audio.src = variants[index].audio;
+    audio.play().catch(() => {});
   });
 </script>
