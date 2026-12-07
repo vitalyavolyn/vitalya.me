@@ -1,14 +1,31 @@
 ---
+const links = [
+  { href: "/", label: "home" },
+  { href: "/posts/", label: "blog" },
+];
+
+const normalize = (path: string) => path.replace(/\/+$/, "") || "/";
+const currentPath = normalize(Astro.url.pathname);
 ---
 
-<div class="flex gap-2 nav">
+<nav class="flex gap-2 nav">
   <div class="grow" />
-  <a href="/">home</a>
-  <a href="/posts/">blog</a>
-</div>
+  {links.map(({ href, label }) => {
+    const active = currentPath === normalize(href);
+    return (
+      <a href={href} class:list={{ active }} aria-current={active ? "page" : undefined}>
+        {label}
+      </a>
+    );
+  })}
+</nav>
 
 <style>
 .nav a {
-  color: var(--text)
+  color: var(--text);
+}
+
+.nav a.active {
+  text-decoration: none;
 }
 </style>

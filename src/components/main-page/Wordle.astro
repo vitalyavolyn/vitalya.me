@@ -1,0 +1,115 @@
+---
+import { formatRelativeTime } from "../../utils/time";
+
+interface Props {
+  shareText: string;
+  time?: string;
+}
+
+type TileState = "correct" | "present" | "absent";
+
+const tileMap: Record<string, TileState> = {
+  "🟩": "correct",
+  "🟨": "present",
+  "⬛": "absent",
+  "⬜": "absent",
+};
+
+const { shareText, time } = Astro.props;
+const lines = shareText.split(/\r?\n/);
+const header = lines[0]?.trim() ?? shareText;
+const rows: TileState[][] = lines
+  .slice(1)
+  .map((line) =>
+    [...line.replaceAll("\uFE0F", "").trim()]
+      .map((ch) => tileMap[ch])
+      .filter((t): t is TileState => Boolean(t)),
+  )
+  .filter((row) => row.length > 0);
+
+const formattedTime = time ? formatRelativeTime(time) : "";
+---
+
+{rows.length > 0 ? (
+  <details class="wordle">
+    <summary class="wordle-summary">
+      <span
+        class="dynamic underline decoration-dotted"
+        title="click to toggle grid"
+      >{header}</span>{time && <span class="time" title={time}>({formattedTime})</span>}
+    </summary>
+    <div class="wordle-grid" role="img" aria-label={shareText}>
+      {rows.map((row) => (
+        <div class="wordle-row">
+          {row.map((tile) => (
+            <span class={`tile tile-${tile}`} />
+          ))}
+        </div>
+      ))}
+    </div>
+  </details>
+) : (
+  <>
+    <span class="dynamic">{header}</span>{time && <span class="time" title={time}>({formattedTime})</span>}
+  </>
+)}
+
+<style>
+  .wordle-summary {
+    display: inline-block;
+    list-style: none;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .wordle-summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .dynamic {
+    background-color: var(--dynamic-bg);
+    color: var(--dynamic-text);
+    padding: 3px;
+  }
+
+  .time {
+    font-size: small;
+    opacity: 50%;
+    padding-left: 5px;
+  }
+
+  .wordle-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    margin-top: 8px;
+    margin-bottom: 6px;
+    width: fit-content;
+    padding: 6px;
+    border-radius: 4px;
+    background-color: rgba(0, 0, 0, 0.18);
+  }
+
+  .wordle-row {
+    display: flex;
+    gap: 3px;
+  }
+
+  .tile {
+    width: 16px;
+    height: 16px;
+    border-radius: 2px;
+  }
+
+  .tile-correct {
+    background-color: #538d4e;
+  }
+
+  .tile-present {
+    background-color: #b59f3b;
+  }
+
+  .tile-absent {
+    background-color: rgba(226, 223, 208, 0.15);
+  }
+</style>

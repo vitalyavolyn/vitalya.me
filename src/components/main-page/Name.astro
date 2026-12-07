@@ -1,12 +1,19 @@
 ---
 ---
 <span class="inline-flex items-baseline gap-1 whitespace-nowrap">
-  <b id="name" class="cursor-pointer underline decoration-dotted">Vitalya</b>
+  <button
+    id="name"
+    type="button"
+    title="click to cycle"
+    class="cursor-pointer font-bold underline decoration-dotted"
+  >
+    Vitalya
+  </button>
   <button
     id="pronounce"
     type="button"
-    aria-label="Pronounce name"
-    title="Pronounce"
+    aria-label="pronounce name"
+    title="pronounce"
     class="cursor-pointer opacity-60 transition-opacity hover:opacity-100"
   >
     ♪
@@ -44,7 +51,7 @@
     { text: "виталя", audio: "/audio/vitalya.m4a" },
   ];
 
-  const name = document.querySelector<HTMLElement>("#name")!;
+  const name = document.querySelector<HTMLButtonElement>("#name")!;
   const pronounce = document.querySelector<HTMLButtonElement>("#pronounce")!;
   const audio = new Audio();
   let index = 0;

@@ -4,6 +4,7 @@ import Map from "../components/main-page/Map.astro";
 import Name from "../components/main-page/Name.astro";
 import Table from "../components/main-page/Table.astro";
 import TableRow from "../components/main-page/TableRow.astro";
+import Wordle from "../components/main-page/Wordle.astro";
 import Nav from "../components/Nav.astro";
 import Layout from "../layouts/Layout.astro";
 import { getMapUrl, getToday } from "../utils/devon";
@@ -11,7 +12,12 @@ import { getMapUrl, getToday } from "../utils/devon";
 const today = await getToday();
 const mapUrl = await getMapUrl(today.wttr);
 
-const [hr, min] = today.sleep.answer.split(":").map((e: string) => e.replace(/^0/, ''));
+const [hr, min] = today.sleep.answer
+  .split(":")
+  .map((e: string) => e.replace(/^0/, ""));
+
+const now = new Date();
+const isBirthday = now.getMonth() === 1 && now.getDate() === 25;
 
 const hiddenMail = "i@vitalya.me"
   .replaceAll("@", " (at) ")
@@ -23,19 +29,19 @@ const hiddenMail = "i@vitalya.me"
   <!-- TODO: container component or something. or move it to Layout and add slot above? -->
   <div class="container main-page w-full grow py-8 mx-auto flex max-w-3xl flex-col gap-2 px-8 relative top-[-55px]">
     <Nav />
-    <header class="flex flex-col gap-3">
-      <h1 class="text-4xl font-semibold">Hello!</h1>
-      <h2>my name is <Name /> and I am currently in <DynamicText>{today.wttr.areaName}, {today.wttr.areaCountry}</DynamicText></h2>
-      <h2>I am a software engineer and a backend developer</h2>
+    <header class="flex flex-col gap-2">
+      <h1 class="text-4xl font-semibold">hello!</h1>
+      <h2>my name is <Name /> and i am currently in <DynamicText>{today.wttr.areaName}, {today.wttr.areaCountry}</DynamicText></h2>
+      <h2>i am a backend engineer</h2>
     </header>
     <p>some info about me:</p>
     <Table>
-      <TableRow title="birthday">feb 25</TableRow>
+      <TableRow title="birthday">feb 25{isBirthday && " (today!!)"}</TableRow>
       <TableRow title="last sleep"><DynamicText time={today.sleep.date}>{hr} hr {min} min</DynamicText></TableRow>
-      <TableRow title="latest wordle"><DynamicText time={today.wordle.date} title={today.wordle.shareText}>{today.wordle.shareText.split('\n')[0]}</DynamicText></TableRow>
+      <TableRow title="latest wordle"><Wordle shareText={today.wordle.shareText} time={today.wordle.date} /></TableRow>
       <TableRow title="last watched"><DynamicText href={today.letterboxd.letterboxdUri} time={today.letterboxd.watchedDate}>{today.letterboxd.movieName}</DynamicText></TableRow>
     </Table>
-    <p>contact or visit me:</p>
+    <p>find me:</p>
     <Table>
       <TableRow title="telegram"><a href="https://t.me/vitalyavolyn" rel="me">@vitalyavolyn</a></TableRow>
       <TableRow title="github"><a href="https://github.com/vitalyavolyn" rel="me">@vitalyavolyn</a></TableRow>
