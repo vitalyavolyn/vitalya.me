@@ -1,4 +1,5 @@
 ---
+import Speaker from "../../assets/speaker.svg";
 ---
 <span class="inline-flex items-baseline gap-1 whitespace-nowrap">
   <button
@@ -14,29 +15,38 @@
     type="button"
     aria-label="pronounce name"
     title="pronounce"
-    class="cursor-pointer opacity-60 transition-opacity hover:opacity-100"
+    class="inline-flex cursor-pointer p-1 -m-1 opacity-75 transition-opacity hover:opacity-100"
   >
-    ♪
+    <Speaker aria-hidden="true" class="w-[1.05em] h-[1.05em] translate-y-[0.15em]" />
   </button>
 </span>
 
 <style>
   #pronounce.playing {
     opacity: 1;
-    animation: note-pulse 0.45s ease-in-out infinite alternate;
   }
 
-  @keyframes note-pulse {
+  #pronounce.playing :global(.wave-1),
+  #pronounce.playing :global(.wave-2) {
+    animation: wave-pulse 0.5s ease-in-out infinite alternate;
+  }
+
+  #pronounce.playing :global(.wave-2) {
+    animation-delay: 0.15s;
+  }
+
+  @keyframes wave-pulse {
     from {
-      transform: translateY(0);
+      opacity: 0.25;
     }
     to {
-      transform: translateY(-2px);
+      opacity: 1;
     }
   }
 
   @media (prefers-reduced-motion: reduce) {
-    #pronounce.playing {
+    #pronounce.playing :global(.wave-1),
+    #pronounce.playing :global(.wave-2) {
       animation: none;
     }
   }
