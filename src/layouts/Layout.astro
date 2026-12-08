@@ -81,9 +81,14 @@ const articleJsonLd = type === "article" && JSON.stringify({
 </html>
 
 <style>
+  html {
+    background-color: #35374b;
+    background-color: var(--bg);
+  }
+
   html,
   body {
-    background-color: var(--bg);
+    color: #e2dfd0;
     color: var(--text);
     margin: 0;
     width: 100%;
@@ -96,6 +101,9 @@ const articleJsonLd = type === "article" && JSON.stringify({
     left: -10vw;
     right: 0;
     bottom: 0;
+    /* old browsers (3DS  in my case) dont understand @layer styles so keep this behind the content */
+    z-index: -1;
+    pointer-events: none;
     image-rendering: pixelated;
     background: url(/balls.png) repeat;
     background-size: 10vw 10vw;
